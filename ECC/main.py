@@ -83,6 +83,7 @@ class Point:
     def __neg__(self) -> "Point":
         if self.is_infinity():
             return self
+        assert self.x is not None and self.y is not None
         return Point(self.x, -self.y % self.curve.prime, self.curve)
 
     def __add__(self, other: "Point") -> "Point":
