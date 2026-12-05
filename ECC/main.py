@@ -164,7 +164,7 @@ class PublicKey:
 
 
 def generate_random_scalar(curve: Curve) -> int:
-    return secrets.randbelow(curve.order - 3) + 2
+    return secrets.randbelow(curve.order - 1) + 1
 
 
 def generate_keypair(curve: Curve) -> tuple[PublicKey, PrivateKey]:
